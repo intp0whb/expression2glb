@@ -1,0 +1,15 @@
+{
+  "name": "depth-mesh-three-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:mesh": "node scripts/depth-mesh-to-glb.mjs",
+    "web": "node scripts/server.mjs"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "sharp": "^0.33.5",
+    "three": "^0.165.0"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Depth Mesh GLB Exporter</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <div class="header">
+          <div>
+            <h1>Depth Mesh GLB Exporter</h1>
+            <p>上传原图和深度图，生成 Three.js / glTF 可用的 GLB 网格。</p>
+          </div>
+          <span class="badge">Simple Mode</span>
+        </div>
+
+        <form id="meshForm" class="form">
+          <div class="uploads">
+            <label class="drop" for="original">
+              <input id="original" name="original" type="file" accept="image/png,image/jpeg,image/webp" required>
+              <span>原图</span>
+              <strong id="originalName">选择 blended_head.png</strong>
+            </label>
+
+            <label class="drop" for="depth">
+              <input id="depth" name="depth" type="file" accept="image/png,image/jpeg,image/webp" required>
+              <span>深度图</span>
+              <strong id="depthName">选择 depth_map.png</strong>
+            </label>
+          </div>
+
+          <div class="grid">
+            <label>
+              <span>采样步长</span>
+              <input name="step" type="number" min="1" max="8" step="1" value="2">
+            </label>
+            <label>
+              <span>平滑半径</span>
+              <input name="smoothRadius" type="number" min="0" max="8" step="1" value="1">
+            </label>
+            <label>
+              <span>深度强度</span>
+              <input name="depthScale" type="number" min="-5" step="0.05" value="0.5">
+            </label>
+            <label>
+              <span>断面阈值</span>
+              <input name="maxTriangleDepthDelta" type="number" min="0" max="1" step="0.01" value="0.35">
+            </label>
+            <label>
+              <span>网格宽度</span>
+              <input name="width" type="number" min="0.1" max="20" step="0.1" value="2">
+            </label>
+            <label class="toggle">
+              <input name="invertDepth" type="checkbox" value="true">
+              <span>反转深度</span>
+            </label>
+          </div>
+
+          <button id="submitButton" type="submit">生成 GLB</button>
+        </form>
+
+        <div id="status" class="status">等待上传</div>
+        <div id="result" class="result" hidden>
+          <a id="downloadLink" href="#" download>下载 GLB</a>
+          <pre id="stats"></pre>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
